@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あきほん レター（v3 プレビュー）</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --paper:#ffffff;
+    --ink:#3a3632;
+    --sub:#6b645c;
+    --accent:#d97757;
+    --accent-d:#c25e3f;
+    --soft:#fdf1ec;
+    --line:#ece4da;
+    --gold:#b8923f;
+    --green:#4a9d7f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    line-height:1.95;font-size:16.5px;letter-spacing:.01em;
+  }
+  .letter{
+    max-width:640px;margin:0 auto;background:var(--paper);
+    padding:0 0 64px;box-shadow:0 1px 40px rgba(60,50,40,.08);
+  }
+  .pad{padding-left:30px;padding-right:30px;}
+  .hero{
+    background:linear-gradient(160deg,#fbe9e1 0%,#f7ddd0 100%);
+    padding:46px 30px 38px;text-align:center;
+  }
+  .hero .name{font-size:13px;letter-spacing:.3em;color:var(--accent-d);font-weight:700;}
+  .hero h1{
+    font-size:26px;line-height:1.5;margin:14px 0 6px;font-weight:800;color:#4a3b30;
+  }
+  .hero p{font-size:14px;color:var(--sub);margin:8px 0 0;}
+  p{margin:0 0 23px;}
+  strong{color:inherit;font-weight:700;}
+  .hl{color:var(--accent-d);font-weight:800;}
+  h2.section{
+    font-size:20px;font-weight:800;color:#4a3b30;margin:46px 0 22px;
+    padding-left:14px;border-left:5px solid var(--accent);line-height:1.5;
+  }
+  .rule{height:1px;background:var(--line);margin:40px 0;border:0;}
+  ul{margin:0 0 20px;padding-left:0;list-style:none;}
+  ul li{position:relative;padding-left:24px;margin-bottom:12px;}
+  ul li::before{content:"";position:absolute;left:4px;top:.78em;width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .ph{
+    margin:26px 0;border:2px dashed #d8b9a8;border-radius:14px;
+    background:repeating-linear-gradient(135deg,#fdf6f2,#fdf6f2 12px,#fbeee7 12px,#fbeee7 24px);
+    padding:30px 22px;text-align:center;color:#a9745b;
+  }
+  .ph .ico{font-size:30px;}
+  .ph .ttl{font-weight:800;margin:8px 0 4px;color:#9a6147;font-size:15px;}
+  .ph .note{font-size:12.5px;color:#b08a76;line-height:1.7;}
+  .ph169{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;}
+  .ph2{display:flex;gap:12px;margin:26px 0;}
+  .ph2 .ph{flex:1;margin:0;padding:22px 12px;}
+  .day{margin:28px 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px 18px;box-shadow:0 1px 0 var(--line);}
+  .day .dh{text-align:center;font-weight:800;color:var(--accent-d);font-size:16px;margin-bottom:15px;letter-spacing:.06em;}
+  .dayrow{display:flex;margin-bottom:6px;}
+  .daytime{flex:0 0 60px;background:var(--accent);color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;border-radius:8px 0 0 8px;padding:9px 4px;text-align:center;}
+  .daytask{flex:1;background:var(--soft);color:#5a4a42;font-size:13.5px;display:flex;align-items:center;padding:9px 13px;border-radius:0 8px 8px 0;line-height:1.5;}
+  .day .note2{text-align:center;margin-top:16px;font-weight:800;color:var(--accent-d);font-size:14.5px;line-height:1.6;}
+  table.cmp{width:100%;border-collapse:collapse;margin:24px 0;font-size:14.5px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line);}
+  table.cmp th,table.cmp td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+  table.cmp thead th{background:#f4ece4;color:#6b5947;font-weight:700;font-size:13px;}
+  table.cmp td.mine{color:var(--accent-d);font-weight:700;}
+  table.cmp td.k{color:var(--sub);font-weight:700;width:64px;}
+  .dash{
+    margin:26px 0;background:#1f2430;border-radius:16px;padding:22px 20px 18px;color:#eaeef5;
+    box-shadow:0 10px 30px rgba(31,36,48,.25);
+  }
+  .dash .dhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+  .dash .dt{font-size:12px;letter-spacing:.12em;color:#9aa6bd;font-weight:700;}
+  .dash .yr{font-size:11px;color:#9aa6bd;}
+  .dash .big{font-size:30px;font-weight:800;letter-spacing:.01em;color:#fff;margin:2px 0 2px;}
+  .dash .sub{font-size:12.5px;color:#7fd3ad;font-weight:700;margin-bottom:16px;}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:6px;}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .bar .col{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#e8896f,#d97757);}
+  .bar .v{font-size:11px;color:#cfd6e4;margin-bottom:6px;font-weight:700;white-space:nowrap;}
+  .bar .m{font-size:10.5px;color:#8a96ad;margin-top:7px;white-space:nowrap;}
+  .dash .cap{font-size:11px;color:#6f7b92;margin-top:14px;text-align:right;}
+  table.num{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;}
+  table.num td{padding:10px 4px;border-bottom:1px solid var(--line);}
+  table.num td:first-child{color:var(--sub);}
+  table.num td:last-child{text-align:right;font-weight:800;color:#4a3b30;white-space:nowrap;}
+  .punch{background:var(--soft);border-radius:12px;padding:18px 20px;margin:22px 0;}
+  .punch p{margin:0 0 8px;font-weight:800;color:var(--accent-d);font-size:16px;}
+  .punch p:last-child{margin:0;}
+  .gift{background:#fff8f0;border:1.5px solid #f0d9be;border-radius:16px;padding:24px 22px;margin:26px 0;}
+  .gift .gh{text-align:center;font-weight:800;color:var(--gold);font-size:15px;line-height:1.6;margin-bottom:6px;}
+  .gift .gt{text-align:center;font-weight:800;font-size:18px;color:#4a3b30;margin-bottom:16px;}
+  .gift h4{margin:16px 0 8px;font-size:13px;color:var(--accent-d);font-weight:800;letter-spacing:.04em;}
+  .gift ol{margin:0;padding-left:20px;}
+  .gift ol li{margin-bottom:7px;font-size:14.5px;}
+  .gift .star{margin-top:18px;background:#fff;border-radius:10px;padding:14px 16px;font-size:14px;border:1px solid #f0d9be;}
+  .gift .star b{color:var(--accent-d);}
+  .cta{margin:30px 0 8px;text-align:center;}
+  .cta-button{
+    display:block;background:linear-gradient(180deg,#e2845f,#d2613c);color:#fff;text-decoration:none;
+    font-size:19px;font-weight:800;padding:20px 24px;border-radius:14px;
+    box-shadow:0 10px 22px rgba(210,97,60,.34);letter-spacing:.02em;
+  }
+  .cta .send{font-size:14px;color:var(--sub);margin-bottom:12px;}
+  .limit{font-size:14px;color:var(--sub);background:#f7f1ea;border-radius:10px;padding:14px 16px;margin:18px 0;}
+  .closing{font-size:16px;}
+  .emoji{font-style:normal;}
+  .banner{background:var(--soft);border-radius:14px;padding:26px 24px;margin:32px 0;text-align:center;}
+  .banner p{margin:0;font-size:18.5px;font-weight:800;color:var(--accent-d);line-height:1.75;}
+  .figph{margin:26px 0;border:2px dashed #cdd6cf;border-radius:14px;background:repeating-linear-gradient(135deg,#f6faf7,#f6faf7 12px,#eef4ef 12px,#eef4ef 24px);padding:26px 22px;text-align:center;color:#6f8478;}
+  .figph .ico{font-size:28px;}
+  .figph .ttl{font-weight:800;margin:8px 0 4px;color:#5f7468;font-size:15px;}
+  .figph .note{font-size:12.5px;color:#85988b;line-height:1.7;}
+  .tips{margin:26px 0;}
+  .tip{background:#fff8f0;border:1.5px solid #f0d9be;border-radius:14px;padding:20px 20px 10px;margin-bottom:16px;}
+  .tipnum{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:3px 13px;border-radius:20px;margin-bottom:11px;letter-spacing:.03em;}
+  .tiphead{font-weight:800;font-size:17px;color:#4a3b30;margin-bottom:11px;line-height:1.55;}
+  .tip p{margin:0 0 12px;font-size:15.5px;}
+</style>
+</head>
+<body>
+<div class="letter">
+
+  <div class="hero">
+    <div class="name">AKIHON&nbsp;&nbsp;LETTER</div>
+    <h1>スキマ時間の"スの字"も<br>なかった主婦が、<br>毎月100万円を稼ぐまで</h1>
+    <p>公式LINEのご登録、ありがとうございます。</p>
+  </div>
+
+  <div class="pad">
+
+    <p>あきほん</p>
+
+    <p>はじめまして、あきほんです。</p>
+
+    <p>公式LINEのご登録、ありがとうございます。</p>
+
+    <hr class="rule">
+
+    <p>私は現在、<strong class="hl">2人の子供を育てながら、インスタだけで毎月100万円を稼いで生活しています。</strong></p>
+
+    <p>うちの1人はダウン症の子どもで、通院や療育があるため、去年まではおうちからあまり出ることができませんでした。</p>
+
+    <p>毎日が育児、家事、通院で埋まっていて、<strong>スキマ時間の"スの字"すらなかった</strong>──それが去年までの私の日常でした。</p>
+
+    <p>今では毎月100万円を安定的に稼ぎ、最近は趣味の熱帯魚を買えるだけの余裕もできました。</p>
+
+    <div class="ph">
+      <div class="ico">🐠</div>
+      <div class="ttl">［ 冒頭ライフスタイル画像 ］</div>
+      <div class="note">熱帯魚を楽しむ様子＋「2026年｜毎月100万・最高236万」のテロップ<br>※画像生成AIで作成後に差し替え（本人写真でもOK）</div>
+    </div>
+
+    <p>1年前の私なら、こんな話を自分のことだなんて、微塵も思えなかったはずです。</p>
+
+    <p>だから今日お話ししたいのは、実績の数字を並べることじゃなくて──</p>
+
+    <p><strong>1人目で障害児を産み、人生がボロボロになって、スキマ時間の"スの字"もなかった主婦が、どうやって月収100万円以上を作り出せたのか。</strong></p>
+
+    <p>その<strong>全部</strong>を公開します。</p>
+
+    <p>そして、はっきり言います。</p>
+
+    <p><strong>その全部を知れば、あなたの今の状況もガラッと変わるはずです。</strong></p>
+
+    <p>もしあなたが、私のように<br>外に出にくくて、時間もなくて、自分のお金も持てない毎日を送っていても大丈夫です。</p>
+
+    <div class="banner"><p>私と同じような状況からでも、人生は動かせます。</p></div>
+
+    <p>逆に、もしあなたが<strong>1日1時間、自分の時間を作れる環境</strong>にいるなら<br>正直、私よりもずっと早く成果を出せるでしょう。</p>
+
+    <p>主婦の方も、会社員の方も、同じです。</p>
+
+    <p>少しだけ、先に中身をお見せすると──</p>
+
+    <ul>
+      <li><strong>フォロワーは、伸ばしません。</strong></li>
+      <li><strong>案件もアフィリエイトも、一切やりません。</strong></li>
+      <li><strong>売る商品は、すべてAIで作ります。</strong></li>
+    </ul>
+
+    <p>もしあなたが少しでもインスタをかじったことがあるなら、「え、それで稼げるの…？」と思ったかもしれません。</p>
+
+    <p>そうなんです。私のやり方は、世の中で言われているインスタ副業の"常識"と、ほぼ真逆です。</p>
+
+    <p>種を明かすと──物理的に時間がなかった私には、もう<strong>AIを使うしかなかった</strong>んです。</p>
+
+    <p>そうやって追い込まれた中で編み出したインスタのやり方は、ネットでよく見る「コツコツ投稿」「スキマ時間で」「フォロワーの伸ばし方」みたいな手法とは、<strong>根本から違います</strong>。</p>
+
+    <p>しかも、私がやってきたこの方法は、YouTubeや本で調べても、絶対に出てきません。<br>私の特殊な環境から”たまたま生まれた”、<strong>全く新しいやり方</strong>だからです。</p>
+
+    <p>時間がない人間が、AIをフル活用して、最短で結果を出すために作った方法。</p>
+
+    <p>だからこそ、<strong>2026年の今でも通用する、全く新しい手法</strong>になっているんです。</p>
+
+    <p>でも、これは知っている人が話さなければ、同じ境遇の主婦さんは、ずっと諦めたままになってしまう。</p>
+
+    <p>だから、今回は特別に全部話します。</p>
+
+    <p>さらに最後まで読んでくれた方には、すぐにAI×インスタへ取り組める<strong>「スターターキット【10大特典】」</strong>のご案内も用意しているので、ぜひ最後までチェックしてみてください！</p>
+
+    <div class="ph ph169">
+      <div class="ico">🎁</div>
+      <div class="ttl">［ 特典モック画像（16:9）］</div>
+      <div class="note">10大特典スターターキットのビジュアル<br>※モック画像を後で挿入</div>
+    </div>
+
+    <h2 class="section">なぜ、こんな"非常識"な<br>やり方になったのか</h2>
+
+    <p>フォロワーも伸ばさない。案件もやらない。商品はAIで作る。</p>
+
+    <p>普通に考えたら、パソコンも触ったことがない素人主婦が最初からやるやり方ではないですし<br>成功できる確信があってこのやり方をしたわけではありません。</p>
+
+    <p>でも私には、<strong>この方法しか残されていなかった</strong>んです。</p>
+
+    <p>でも、世間で言われている「正しいやり方」は、どれも私には不可能でした。</p>
+
+    <ul>
+      <li>フォロワーを<strong>1年かけて伸ばしている余裕</strong>なんてない</li>
+      <li>子供中心の生活だから、<strong>たくさん投稿することもできない</strong></li>
+      <li>収益化のためとはいえ、<strong>自分が本当にいいと思っていない商品を紹介するのは、どうしても嫌だった</strong></li>
+    </ul>
+
+    <p>じゃあ、どうするか。</p>
+
+    <p>行き着いた答えが、<strong>「だったら、売るものを自分で作ればいい」</strong>でした。</p>
+
+    <p>自分で作った商品なら、案件みたいに何百件も売らなくていい。</p>
+
+    <p><strong>少ないフォロワーでも、私の発信に深く共感してくれた人にだけちゃんと届けばいい。</strong></p>
+
+    <p>たくさんフォロワーを集めて、企業のPRをするのではなく<br>狭く深く発信して、私の商品を欲しい人だけにこっそり買ってもらう。</p>
+
+    <p>実際、私が初めて収益を出したのは、フォロワーが200人に届く前のことでした。</p>
+
+    <div class="ph2">
+      <div class="ph">
+        <div class="ico">👥</div>
+        <div class="ttl">フォロワー200人の画面</div>
+        <div class="note">当時のフォロワー数スクショ<br>※後で挿入</div>
+      </div>
+      <div class="ph">
+        <div class="ico">💰</div>
+        <div class="ttl">そのときの収益画面</div>
+        <div class="note">初収益のスクショ<br>※後で挿入</div>
+      </div>
+    </div>
+
+    <p>そして、その「自分で商品を作る」を一気に実現してくれたのが、AIだったんです。</p>
+
+    <p>……と、こう言うと簡単そうに聞こえるかもしれません。</p>
+
+    <p>でも、ここにたどり着くまでの私は、あなたが想像するよりずっと、どん底にいました。</p>
+
+    <p>その話を聞いてもらえると、「なぜこの方法じゃないとダメだったのか」が、ぜんぶ腑に落ちるはずです。</p>
+
+    <p>少しだけ、私の昔話にお付き合いください。</p>
+
+    <h2 class="section">人生が、まるごと変わった日</h2>
+
+    <div class="ph">
+      <div class="ico">👶</div>
+      <div class="ttl">［ ライフスタイル写真：人生の転機 ］</div>
+      <div class="note">赤ちゃん・家族など、人生が変わった日の1枚<br>※イメージ写真を後で挿入</div>
+    </div>
+
+    <p>2016年、長男が生まれました。<br>この子の誕生で、私の人生は、まるごと変わりました。</p>
+
+    <p>世界で一番かわいくて、大切な宝物。<br>それは今も、これからもずっと変わりません。</p>
+
+    <p>ただ、同時にこの子は生まれながらに少しだけ、まわりよりゆっくり育つ個性を持っていました。</p>
+
+    <p>だから私は、この子のそばにいることを選びました。<br>ひとりで歩けるようになるまで3年半、離乳食は4歳まで作り続けていました。<br>人よりずっと時間をかけて、一歩一歩を隣で見守る毎日。<br>通院や療育に寄り添いながら、気づけば家からほとんど出られない生活になっていました。</p>
+
+    <p>後悔はひとつもありません。</p>
+
+    <p>でも──正直に言えば、私自身の人生は、少しずつ置いてけぼりになっていきました。</p>
+
+    <p>長い長い赤ちゃん期間をようやく抜けたころ、保育園に誘われるまま、私も保育補助として少しずつ社会復帰を目指しはじめました。</p>
+
+    <p>ところが、子どもたちが保育園に入れてホッとしたのも束の間、今度は私が顔面神経麻痺と診断されてしまったんです。<br>顔の左半分が動かなくなって、3ヶ月ほどステロイドを飲み続ける生活。<br>本当に、踏んだり蹴ったりでした。</p>
+
+    <p>それでも当時の私は、社会に戻れたことの喜びのほうが、ずっと大きかった。</p>
+
+    <p>ただ、家計のためにパートに出ても、子どものことで休むたびに「すいません」と電話をかける日々。<br>時給はたったの1,030円で自分のために化粧品ひとつ買うのさえ、ためらってしまう。<br>そんな暮らしでした。</p>
+
+    <p>40代になって、ふと、こう思うようになったんです。</p>
+
+    <p><strong>「このままでいいのかな」<br>「私は、何もできないまま終わってしまうのかな」</strong>って。</p>
+
+    <div class="ph">
+      <div class="ico">🌧️</div>
+      <div class="ttl">［ ライフスタイル写真：当時の情景 ］</div>
+      <div class="note">うつむく後ろ姿・窓の外を見る、など"暗黒期"の静かな1枚<br>※イメージ写真を後で挿入</div>
+    </div>
+
+    <h2 class="section">何度も挑戦しては、<br>そのたびにつまずいた</h2>
+
+    <p>長男が支援学校に入学して、少しだけ生活が落ち着きました。</p>
+
+    <p>「今こそ、私も何か始めなきゃ」</p>
+
+    <p>そう思って、また外にパートに出てみたり、いろんなことにチャレンジしました。</p>
+
+    <p>でも、やっぱりうまくいかない。<br>子どものことでお休みの連絡を入れるたびに、あの胃が痛くなるストレスがぶり返してくる。理想と現実の壁に、何度もぶち当たりました。</p>
+
+    <p>それでも諦めきれなくて、今度は「家でできる何か」を探して、ありとあらゆる教材や講座に手を出しました。</p>
+
+    <p>気づけば、自己投資した額は、どんどん膨らんでいきました。</p>
+
+    <p>……なのに、結果はほとんど出ませんでした。</p>
+
+    <p>お金も、時間も、自信も、どんどんすり減っていく。<br>「やっぱり私には、何も向いていないのかもしれない」と、本気で落ち込んだ時期もありました。</p>
+
+    <h2 class="section">そもそも、世間の「稼ぎ方」は<br>私には当てはまらなかった</h2>
+
+    <p>今ふり返ると、うまくいかなかったのには、はっきりした理由がありました。</p>
+
+    <p>世の中の副業やインスタの発信って、どれもこう言うんです。</p>
+
+    <p>「スキマ時間でコツコツ続けましょう」</p>
+
+    <p>でも、私にはその"スキマ時間"が、そもそも無かったんです。</p>
+
+    <p>「子どもが寝た後の30分で」と言われても、うちの子は寝かしつけに何時間もかかる日がある。<br>「家事の合間に」と言われても、その合間は通院の付き添いや療育の送り迎えで、とっくに埋まっている。<br>夜中に何度も起きる子のそばにいれば、私もまとまって眠れない。<br>世間の人が当たり前のように言う"スキマ時間"なんて、私の毎日には、最初からどこにも存在しなかったんです。</p>
+
+    <div class="day">
+      <div class="dh">＼ 私の1日 ／</div>
+      <div class="dayrow"><div class="daytime">5:00</div><div class="daytask">起床・朝の支度・送り出し</div></div>
+      <div class="dayrow"><div class="daytime">9:00</div><div class="daytask">通院・療育の付き添い</div></div>
+      <div class="dayrow"><div class="daytime">13:00</div><div class="daytask">療育の送り迎え・家事・買い物</div></div>
+      <div class="dayrow"><div class="daytime">16:00</div><div class="daytask">迎え・夕食づくり・片付け</div></div>
+      <div class="dayrow"><div class="daytime">19:00</div><div class="daytask">お風呂・寝かしつけ（何時間も…）</div></div>
+      <div class="dayrow"><div class="daytime">深夜</div><div class="daytask">夜中に何度も起きる → まとまって眠れない</div></div>
+      <div class="note2">"スキマ時間"が入る隙間が、どこにもない。</div>
+    </div>
+
+    <p>つまり私は、よくある「正しいやり方」をなぞろうとするほど、うまくいかない。</p>
+
+    <p>もちろん、コツコツ努力を積み重ねることが大事なのは、私も痛いほどわかっています。<br>でも、いくら頑張る気持ちがあっても、手作業で何時間もかけるやり方は、私の生活ではどうしても続けられない。<br>それだけは、はっきりわかっていました。</p>
+
+    <h2 class="section">それでも、ワガママはありました</h2>
+
+    <p>ただ、それでも私の中には、消えないワガママがありました。</p>
+
+    <p><strong>絶望的に時間はない。でも、収入はちゃんと欲しい。</strong></p>
+
+    <p>時間はないけど、子どものそばにはいたい。それでも、自分で自由に使えるお金は欲しいし、子どもに「ダメ」と我慢させない生活がしたい。<br>でも、パートの時給1,030円では、そんな願いは絶対に叶わない。</p>
+
+    <p>こんなこと、知り合いのママに話したら、きっと「それはちょっと都合がよすぎない？」って言われそうですよね。</p>
+
+    <p>でも──<strong>こんなワガママ、あなたにも、ありませんか？</strong></p>
+
+    <p>私は、本気でそう願っていました。<br>そして、世間でよく聞く「スキマ時間で稼げる」という話では、この"欲張りな願い"は、どうやっても叶えられなかったんです。</p>
+
+    <h2 class="section">私にしかなかった3つの制約<br>──そして、3つの答え</h2>
+
+    <p>ここからが、私の話の本題です。</p>
+
+    <p>私は、世間の発信者とはまったく違う論理で稼いでいます。<br>それは、私にしかない「3つの制約」が、そのまま「3つの答え」に変わっていったからなんです。</p>
+
+    <div class="figph">
+      <div class="ico">🔁</div>
+      <div class="ttl">［ 画像：3つの制約 → 3つの答え（まとめ）］</div>
+      <div class="note">① 時間がない → AI ／ ② 家を出られない → SNS ／ ③ スキル0 → インスタ<br>※3つの制約と答えを対応させた図を後で挿入</div>
+    </div>
+
+    <p><strong>① 障害児を育てていて、とにかく時間がない → だから、AIを使うしかなかった</strong></p>
+
+    <p>さっきお話ししたとおり、私は「売るものを自分で作る」と決めました。<br>でも、商品づくりも投稿づくりも、ぜんぶ手作業でやっていたら、時間がいくらあっても足りません。リサーチして、構成を考えて、文章を書いて、試行錯誤して……そんな余裕、私にはまるで無かったんです。</p>
+
+    <p>それを丸ごと解決してくれたのが、AIでした。</p>
+
+    <p>もともとゲーマー気質で新しいツールに興味はあったけれど、AIを使った本当の理由は、趣味なんかじゃありません。<br><strong>AIを使わないと、物理的に何も回らなかった</strong>から。それだけです。</p>
+
+    <p>私はAIに「自分の分身」を作り込みました。<br>すると、売る商品（コンテンツ）づくりも、それを届けるための投稿づくりも、AIが"私の言葉"のまま一緒に形にしてくれる。<br><strong>AIは、商品を生み出してくれて、しかも時間まで生み出してくれる魔法の装置</strong>だったんです。</p>
+
+    <p>今でこそ「1日1時間・週3投稿」で回せていますが、これは最初から余裕があったわけじゃありません。AIで作業を圧縮しきった、その結果なんです。</p>
+
+    <p><strong>② 子どもの面倒で、家から出られない → だから、SNSしかなかった</strong></p>
+
+    <p>通勤する仕事は無理。パートに出て謝り続ける生活も、もう限界。</p>
+
+    <p>そんな私に残された働き方は、たったひとつ。<strong>家にいながら完結できること。</strong> それが、SNSでした。顔出しもいらないし、場所も時間も選ばない。私の生活に、これ以上ないほどフィットしていたんです。</p>
+
+    <p><strong>③ スキル0の主婦でも、稼げる場所が必要だった → だから、インスタを選んだ</strong></p>
+
+    <p>資格もない。専門スキルもない。SNSも未経験。デザインの才能も、映えのセンスも、最初は何ひとつありませんでした。</p>
+
+    <p>それでもインスタを選んだのには、ちゃんと理由があります。</p>
+
+    <p>インスタの世界では、<strong>家事・子育て・暮らし・料理・旅行</strong>——主婦なら誰でも当たり前にやっていることが、ひとつの「ジャンル」として、ちゃんと確立されているんです。</p>
+
+    <p>当たり前にやっていることに、<strong>ちゃんと需要がある</strong>。</p>
+
+    <p>きれいな写真や特別なスキルよりも、共感とリアルさ、「わかる、それ私も」と思ってもらえる力のほうが、ずっと強い。</p>
+
+    <p>つまりインスタは、特別なスキルがない主婦こそ、<strong>自分の日常そのもので勝てる</strong>場所なんです。</p>
+
+    <p>だから私は、ただの主婦のまま勝つことができました。</p>
+
+    <h2 class="section">ミソは「掛け算」だった</h2>
+
+    <p>ここまで読んで、ひとつだけ気づいてほしいことがあります。</p>
+
+    <p>本当に大事なのは、ここから。<br><strong>みんなが知らないAIの使い方 × 主婦だからこそ無双できるインスタ</strong> ──この2つの掛け算があったからこそ、「時間がないのに、収入は欲しい」という私のワガママは、はじめて叶ったんです。</p>
+
+    <p>私のやり方を、ひとことで言えば──<strong class="hl">「SNS × AI の掛け算」</strong>です。</p>
+
+    <p>なぜ、この2つの掛け算だったのか。SNSとAIには、私自身がやってみて初めてわかった"意外な本当のところ"があるんです。ひとつずつ、お話しさせてください。</p>
+
+    <p><strong>まず、SNS。</strong><br>「SNSで稼げるのは、フォロワーが何万人もいる、キラキラした特別な人」──そう思っていませんか？　実は、そうとは限らないんです。SNSで本当に強いのは、"特定の誰かに、深く刺さる発信ができる人"。普通の主婦の悩みや日常こそ、同じ立場の誰かには「それ、知りたかった！」になる。等身大だからこそ、刺さるんです。</p>
+
+    <p><strong>次に、AI。</strong><br>「AIって、調べものをしたり、文章をちょっと手伝ってもらう道具でしょ？」──多くの人が、そう思っています。でも、AIの本当のすごさは、そこじゃありません。AIは、"あなたの代わりに商品を作って、発信まで仕上げてくれる"道具なんです。</p>
+
+    <div class="banner"><p>この2つを掛け合わせると、<br>SNSの最大の弱点が消えます。</p></div>
+
+    <p>正直に言うと、SNSって、続けるのが本当に大変なんです。毎日、投稿のネタを考えて、台本を書いて、動画にして…これを延々と。普通は、ここで力尽きます。時間のない私には、到底続けられませんでした。</p>
+
+    <p>でも、その手間を、まるごとAIが肩代わりしてくれる。例えば、私が実際に使っているのが、これです。</p>
+
+    <div class="ph">
+      <div class="ico">📋</div>
+      <div class="ttl">［ 画像①：投稿ネタが自動で出てくる管理シート ］</div>
+      <div class="note">AIが伸びる投稿ネタを自動リストアップしたシート<br>※実スクショ or モックを後で挿入</div>
+    </div>
+
+    <p>AIが、伸びる投稿ネタを自動でリストアップ。「今日、何を投稿しよう…」と悩む時間が、ゼロになります。</p>
+
+    <div class="ph">
+      <div class="ico">📝</div>
+      <div class="ttl">［ 画像②：台本まで自動で出てくる ］</div>
+      <div class="note">ネタを選ぶと"私の言葉"で台本が生成される画面<br>※実スクショ or モックを後で挿入</div>
+    </div>
+
+    <p>ネタを選べば、台本まで"私の言葉"で一気に出てくる。私は、ちょっと手直しするだけ。</p>
+
+    <p>だから、特別な時間も才能もない私でも、1日1時間・週3投稿で回せる。<strong>「時間がないのに、収入は欲しい」という叶わないはずのワガママは、この掛け算だからこそ、現実になった</strong>んです。</p>
+
+    <h2 class="section">数字が、すべてを<br>物語っています</h2>
+
+    <div class="dash">
+      <div class="dhead"><span class="dt">SALES&nbsp;REPORT</span><span class="yr">インスタ開始〜</span></div>
+      <div class="big">¥2,360,000</div>
+      <div class="sub">最高月収（最新ピーク）　▲ 成長中</div>
+      <div class="bars">
+        <div class="bar"><span class="v">32万</span><div class="col" style="height:14%"></div><span class="m">1ヶ月</span></div>
+        <div class="bar"><span class="v">12万</span><div class="col" style="height:6%"></div><span class="m">2ヶ月</span></div>
+        <div class="bar"><span class="v">98万</span><div class="col" style="height:42%"></div><span class="m">3ヶ月</span></div>
+        <div class="bar"><span class="v">124万</span><div class="col" style="height:53%"></div><span class="m">4ヶ月</span></div>
+        <div class="bar"><span class="v">188万</span><div class="col" style="height:80%"></div><span class="m">5ヶ月</span></div>
+        <div class="bar"><span class="v">236万</span><div class="col" style="height:100%"></div><span class="m">6ヶ月</span></div>
+      </div>
+      <div class="cap">※ イメージ図（実データは本人スクショに差し替え予定）</div>
+    </div>
+
+    <p>しかも──</p>
+
+    <div class="punch">
+      <p>初収益は、フォロワーが200人に届く前。</p>
+      <p>作業は、1日たった1時間。</p>
+      <p>投稿は、週に3回だけ。</p>
+    </div>
+
+    <p>パートに出ることすら難しかった私が、障害のある子を育てながら、家にいながらにして100万プレイヤーになれたんです。</p>
+
+    <p>「私でも、やればできるんじゃん！」</p>
+
+    <p>そう心から思えたのは、本当に久しぶりのことでした<span class="emoji">😊</span></p>
+
+    <p>でも、こう言うと、不思議に思いますよね。<strong>「フォロワーも少ないのに、なんでそんなに稼げるの？」</strong>って。</p>
+
+    <p>実は私、初めてまとまった売上をあげたのは、フォロワーがたった200人のころでした。それでも、その額は8万円。「200人で8万円？そんなの無理でしょ」と思いますよね。正直、私も自分でびっくりしました。</p>
+
+    <div class="ph2">
+      <div class="ph"><div class="ico">👥</div><div class="ttl">フォロワー200人の画面</div><div class="note">当時のフォロワー数<br>※後で挿入</div></div>
+      <div class="ph"><div class="ico">💰</div><div class="ttl">8万円の売上画面</div><div class="note">そのときの収益<br>※後で挿入</div></div>
+    </div>
+
+    <p>でもこれ、私が見つけた<strong>「SNSでものを売る、3つのコツ」</strong>に、全部詰まっているんです。せっかくなので、ここだけでも持って帰ってくださいね<span class="emoji">😊</span></p>
+
+    <div class="tips">
+      <div class="tip">
+        <div class="tipnum">コツ①</div>
+        <div class="tiphead">フォロワーは、増やさなくていい</div>
+        <p>「SNSで稼ぐ＝フォロワーをたくさん増やすこと」だと思いますよね。でも、実は逆なんです。もちろん多いに越したことはありませんが、"増やすこと"がゴールになると、かえって売れません。大事なのは数より<strong>深さ</strong>。1万人にサラッと知られるより、200人に「この人なら間違いない」と深く信じてもらう方が、ずっと売れるんです。</p>
+      </div>
+      <div class="tip">
+        <div class="tipnum">コツ②</div>
+        <div class="tiphead">「いい商品」より「あなたから買いたい」</div>
+        <p>いい商品さえ作れば売れる、と思いますよね。でも人は、"何を"買うか以上に、<strong>"誰から"買うか</strong>で財布を開きます。仲のいい友達の「これ良かったよ」は多少高くても買うのに、知らない広告は「なんか怪しい」と素通りする。そんな経験、ありませんか？ SNSは、その"信頼できる友達"の立場を作れる場所。<strong class="hl">「あきほんさんから買いたい」</strong>が、値段の不安を超えていくんです。</p>
+      </div>
+      <div class="tip">
+        <div class="tipnum">コツ③</div>
+        <div class="tiphead">スキルは、覚えない。AIにやらせる。</div>
+        <p>稼ぐにはスキルを身につけなきゃ、と思いますよね。プログラミング、デザイン、ライティング…どれも覚えるのは大変です。でも、覚えなくていいんです。</p>
+        <p>例えば──毎月の食費をやりくりするために、自分なりの「節約献立」を工夫してきた人がいたとします。その「我が家の節約献立術」を、AIに手伝ってもらって1冊にまとめれば、<strong>同じように食費のやりくりに悩んでいる人にとって、お金を払ってでも知りたい"商品"</strong>になるんです。</p>
+        <p>特別な資格も、専門スキルもいりません。<strong>あなたが日々工夫してきたことそのものが、AIの力で"売れる形"に変わる。</strong></p>
+        <p>私自身も、あるスキルを覚えようとして見事に挫折したけど<span class="emoji">😅</span>、「これ、私が覚えなくても、AIにやらせればよくない？」と気づいてから、一気に回り出しました。</p>
+      </div>
+    </div>
+
+    <p>この3つが揃ったから、フォロワー200人でも、8万円。だから私は、何万人も集める必要も、毎日投稿する必要も、なかったんです。</p>
+
+    <p>ここで、私自身の話を少しだけ。</p>
+
+    <p>実は私、もともと占いが大好きで、自分でもしょっちゅう占ってもらうほどハマっていたんです。その"好き"を、AIの力で自分のコンテンツにして売ってみたら──ちゃんと、求めてくれる人がいました。</p>
+
+    <p>大事なのは、<strong>「あなたが好きで、つい詳しくなっちゃうこと」が、そのまま商品になる</strong>ということ。美容でも、料理でも、好きな映画やドラマでも。夢中になれることなら、AIが"売れる形"に変えてくれます。</p>
+
+    <p>「とはいえ、自分で商品を作るのは、ちょっとハードルが高いかも…」そう感じた方には、こんな道もあります。</p>
+
+    <p>自分で作らなくても、<strong>"本当にいいと思う商品を紹介する"という方法</strong>（アフィリエイト）。私自身はやってきませんでしたが、あなたが心から「これいい！」と思える商品を、同じ悩みの人に教えてあげる。それは、フォロワーさんにとっても、ありがたいことですよね。</p>
+
+    <p>だから、<strong>"自分で作る"でも、"いいものを紹介する"でも、どっちでもいい</strong>。あなたに合うやり方を選べば大丈夫です。</p>
+
+    <div class="ph">
+      <div class="ico">📱</div>
+      <div class="ttl">［ 投稿インプレッション／収益スクショ ］</div>
+      <div class="note">実際の投稿のインプレッション数・収益画面のスクショ<br>※あきほんさん本人からもらい次第ここに挿入</div>
+    </div>
+
+    <p>ここまで読んで、「で、具体的にはどうやるの？」「その方法、もっと知りたいかも」と感じている方が、きっと多いと思います。</p>
+
+    <p>それで大丈夫です。むしろ、その"気になる"という感覚こそ、一番いいスタートライン<span class="emoji">😊</span></p>
+
+    <p>このあと、私がどうやってこの方法にたどり着いたのかも、具体的にお話ししていきます。<br>ただ、もし「経緯はいいから、中身を直接聞いてみたい」が勝っているなら、このページの一番下に<strong>【ここでしか聞けない インスタマネタイズ勉強会】</strong>（参加してくれた方、全員に10大特典つき）のご案内があるので、先にのぞいてもらってもOKです<span class="emoji">😊</span></p>
+
+    <h2 class="section">お金よりも、<br>本当に手に入れたもの</h2>
+
+    <p>変わったのは、収入の金額だけじゃありません。</p>
+
+    <p>ずっと「私は何もできないまま終わるのかな」と思っていた私が、自分の力で稼げるようになった。<br>それは、お金以上に、<strong>「私は私のままで、ちゃんと社会で価値を出せるんだ」という自信</strong>を取り戻すことでもありました。</p>
+
+    <p>正直に言うと、私は「母」や「妻」である前に、ひとりの女性として、自分の人生も諦めたくなかったんです。</p>
+
+    <p>そして嬉しいのは、その実現と家族を両方救えたこと。</p>
+
+    <p>今では月に一度、家族で旅行に行けるようになりました。<br>「ママ、ここ行きたい！」という子どもの一言に、お財布を気にせず「いいよ！」と笑って答えられる。あの、バイト先に「すみません、お休みします」と電話する毎日のストレスからも、すっかり解放されました<span class="emoji">🍀</span></p>
+
+    <div class="ph">
+      <div class="ico">🌴</div>
+      <div class="ttl">［ ライフスタイル写真：家族との時間 ］</div>
+      <div class="note">家族旅行・子どもと笑う日常など、"今"の明るい1枚<br>※本人写真 or イメージ写真を後で挿入</div>
+    </div>
+
+    <h2 class="section">なぜ、今も発信を続けているのか</h2>
+
+    <p>理由はシンプルです。<strong>昔の私を、救いたいから。</strong></p>
+
+    <p>外で働けなくて、自分のお金も持てなくて、スキマ時間すらなくて。毎日「すいません」と謝っていたあの頃の私と同じ主婦さんが、今もまだ、たくさんいると思うんです。</p>
+
+    <p>「時間がないのに、収入が欲しい」──そのワガママは、諦めなくていい。<br>その証拠が、ほかでもない私自身です。</p>
+
+    <p>あのとき、私がとあるYouTuberさんの発信に出会って人生が変わったように。今度は、私が誰かに届ける番だと思っています。</p>
+
+    <h2 class="section">でも、正直にお伝えします</h2>
+
+    <p>ひとつだけ、正直にお伝えしておきます。これは「楽してお金が手に入る」という話ではありません。</p>
+
+    <p>たしかにAIを使えば、作業はぐっと楽になります。<br>でも、その使い方を知っているかどうかで、結果はまったく変わります。<br>私自身、AIにたどり着くまでに、ずいぶん遠回りも失敗もしてきました。</p>
+
+    <p>だからこそ、コツコツ続けられる方にこそ向いていると思っています。<br>たとえば、「時間がなくて副業を諦めかけている」「スキマ時間の話にどうも共感できない」「家から出られない・出たくない」「特別なスキルはないけど始めてみたい」「自分のお金がほしい」──そんな思いを抱えている方には、心からおすすめできます。</p>
+
+    <h2 class="section">最後に──あなたにも、<br>同じことができます</h2>
+
+    <p>ここまで読んでくださって、本当にありがとうございます。</p>
+
+    <p>最後に、あなたにお伝えしたいことがあります。</p>
+
+    <p><strong>私と同じように、AI×Instagramで、あなたの理想の毎日を手に入れてみませんか？</strong></p>
+
+    <p>……とはいえ、正直なところ、</p>
+
+    <p>「本当に私なんかにできるの？」<br>「一歩踏み出すのは、ちょっと怖い」<br>「失敗したらどうしよう、、」</p>
+
+    <p>そんな気持ちが、よぎっている人もいるかと思います、</p>
+
+    <p>わかります。だって、1年前の私が、まさにそうだったから。</p>
+
+    <p>ストレスで心も病んでいて、「私には何も向いてない」と本気で落ち込んでいた、あの頃の私と。</p>
+
+    <p>でも、ひとつだけ言わせてください。</p>
+
+    <p>その不安、<strong>「才能」や「センス」の問題じゃありません。</strong>ただ、正しいやり方を知らないだけなんです。</p>
+
+    <p>考えてみてください。あの頃の私は、何の才能もない、時間もない、お金もどんどん減っていく、ただの主婦でした。あなたより条件が良かったことなんて、ひとつもありません。</p>
+
+    <p>その私が、月100万を超えられた。</p>
+
+    <p>正直に言うと、私が今のスタイルにたどり着くまでには、たくさんの遠回りがありました。自己投資した額は、100万円オーバー。<br>その遠回りの末に、ようやくたどり着いたのが、今のAI×Instagramというスタイルです。</p>
+
+    <p>でも、今ならその遠回りを、<strong>全部飛ばせます。</strong> いわば、特急券です。</p>
+
+    <p>つまりこれは、<strong>特別な人だけができる才能の話じゃなくて、「知っているか、知らないか」だけの話</strong>なんです。</p>
+
+    <p>時間がない人ほど、家から出られない人ほど、特別なスキルがない人ほど──実はAI×Instagramと、いちばん相性がいい。</p>
+
+    <p>それは、私自身が身をもって証明しました。</p>
+
+    <p>そしてもし、あなたが私より少しでも余裕のある環境にいるなら、私よりずっと早く、ラクに結果を出せるはずです。</p>
+
+    <hr class="rule">
+
+    <p>最後に、もうひとつだけ。</p>
+
+    <p>今でも私が自分に言い聞かせていることなんですが──<br>「いつかやろう」と思っているうちは、たぶん一生始められません。<br>現に1年前の私は、そう思ったまま動けなくて、<strong>何も変わらない1年を、また過ごしてしまった</strong>んです。</p>
+
+    <p>それに正直、<strong>今は環境がすごくいい</strong>んです。<br>最近インスタの表示の仕組みが変わって、<strong>フォロワーが少ない人の投稿でも、ちゃんと見てもらいやすい流れ</strong>が来ています。<br>これから始める初心者ほどチャンスが大きい、いいタイミングなんです。</p>
+
+    <hr class="rule">
+
+    <p>今回、このLINEを見てくださったあなたのために、</p>
+
+    <p><strong>「ここでしか聞けない インスタマネタイズ勉強会」</strong>を開いています。</p>
+
+    <p>ここは、私がたどり着いた“<strong>ネットで検索しても1ミリも出てこない</strong>”インスタの稼ぎ方を、あなたの状況に合わせて、私から直接お話しする場所です。</p>
+
+    <p>勉強会では、あなたの状況に合わせて、たとえばこんなことをお話しします。</p>
+
+    <ul>
+      <li>あなたのこれまでの経験の中で、<strong>どこが"お金に変わる種"になるのか</strong></li>
+      <li>時間がない人が、<strong>何から始めればいちばん早いのか</strong></li>
+      <li>私がどうやって最初の収益にたどり着いたのか、その<strong>具体的な手順</strong></li>
+    </ul>
+
+    <p>「私には、商品になるような経験なんて何もない気がします」──そう言っていた方ほど、話してみると"埋もれていた種"が見つかることがほとんどです。</p>
+
+    <p>しかも、勉強会に参加してくれた方には、<strong>「 AIインスタ×スターターキット【10大特典】」</strong>を、まるごとプレゼントします🎁</p>
+
+    <div class="gift">
+      <div class="gh">＼勉強会に参加してくれた方、全員にプレゼント／</div>
+      <div class="gt">🎁 AIインスタ・スターターキット<br>【10大特典】</div>
+
+      <h4>▼ AIで時短・自動化</h4>
+      <ol>
+        <li>AIに作る「自分の分身」プロンプト雛形</li>
+        <li>投稿文を10分で量産するAI投稿テンプレ・プロンプト集</li>
+        <li>ニーズ調査を丸投げできるAIプロンプト</li>
+      </ol>
+      <h4>▼ 主婦が日常で勝つインスタ設計</h4>
+      <ol start="4">
+        <li>主婦が日常で勝てる「インスタ・ジャンル一覧」</li>
+        <li>フォローされる「プロフィール文テンプレ」</li>
+        <li>1日1時間・週3投稿でも回る「スケジュール表」</li>
+      </ol>
+      <h4>▼ 少ないフォロワーで売る</h4>
+      <ol start="7">
+        <li>フォロワー200人で売れた「自分の商品の作り方」チェックリスト</li>
+        <li>売れる「ストーリーズ＆販売動線テンプレ」</li>
+        <li>やってはいけない「インスタ副業NG集」</li>
+        <li>初収益までの「最短ロードマップ1枚」</li>
+      </ol>
+
+      <div class="star">なかでも目玉は、①の<b>「自分の分身」プロンプト雛形</b>。私が実際に毎日使っている、AIに"私の言葉"で文章を作らせるための設計図そのものです。これがあるだけで、投稿づくりにかかる時間が一気に変わります。</div>
+    </div>
+
+    <p>「もっと詳しく知りたい」<br>「私でも本当に始められるのか聞いてみたい」<br>「あきほんの話を直接聞いてみたい」</p>
+
+    <p>少しでもそう思ってくれたなら、ぜひ気軽に来てください<span class="emoji">😊</span></p>
+
+    <p>そして、<strong>なぜここまで無料でやっているのか</strong>も、正直にお伝えしておきます。<br>理由はさっきと同じで、外で働けなくて、自分のお金も持てなかった昔の私と同じ状況の人に、まず一歩を届けたいからです。</p>
+
+    <p>だから、<strong>無理な売り込みは一切しません。</strong><br>「こんなこと聞いていいのかな」という小さな疑問でも大丈夫。どんな質問でも、気軽に持ってきてくださいね<span class="emoji">😊</span></p>
+
+    <div class="limit">ただ、ひとつだけ正直にお伝えしておきます。<br>私はいまも子ども中心の生活で、使える時間に限りがあります。<br>だから、この勉強会は、毎回ちゃんと向き合える人数として、<strong>100名さまほどで一度締め切らせてもらっています。</strong><br>もし枠が埋まっていたら、ごめんなさい。次の回までお待ちいただくことになります。<br>だからこそ、「気になるな」と思った今が、いちばんのタイミングです<span class="emoji">😊</span></div>
+
+    <div class="cta">
+      <div class="send">▼ 下のボタンをタップして、トーク画面で「勉強会希望」と一言送るだけ。30秒で完了します。</div>
+      <a class="cta-button" href="#">［ 無料の勉強会に参加する ］</a>
+    </div>
+
+    <p class="closing">ここまで読んでくれて、本当にありがとうございます。</p>
+
+    <p class="closing">ボタンを押すのに、まだ少しだけ勇気がいるかもしれません。その気持ち、痛いほどわかります。新しい一歩の前では、1年前の私も、いつも立ち止まっていたから。</p>
+
+    <p class="closing">でも、ひとつだけ思い出してほしいんです。<br>ぱっと見は、理想の生活を手に入れた主婦に見えるかもしれないけれど──本当の私は、スキマ時間の"スの字"もなかった、ただの主婦でした。</p>
+
+    <p class="closing">そんな私でも、ちゃんと人生を変えることができました。</p>
+
+    <div class="banner"><p>だから、次はあなたの番です。</p></div>
+
+    <p class="closing"><strong>「知っているか、知らないか」。たったそれだけの差で、1年後のあなたは、まったく違う場所に立っています。</strong></p>
+
+    <p class="closing">その差を埋める一歩を、この勉強会で一緒に踏み出しましょう。</p>
+
+    <p class="closing">あなたから「勉強会希望」とメッセージが届くのを、心からお待ちしています</p>
+
+  </div>
+</div>
+</body>
+</html>
